@@ -1,0 +1,655 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+height:100vh;
+
+overflow:hidden;
+
+background:
+linear-gradient(
+180deg,
+#020617,
+#07142a,
+#0f2c59
+);
+
+color:white;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+#loader{
+
+position:fixed;
+inset:0;
+
+background:#020617;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:99999;
+}
+
+.loader-content{
+
+width:350px;
+
+text-align:center;
+}
+
+.loading-bar{
+
+width:100%;
+height:10px;
+
+margin-top:20px;
+
+background:
+rgba(255,255,255,.1);
+
+border-radius:999px;
+
+overflow:hidden;
+}
+
+.loading-bar span{
+
+display:block;
+
+height:100%;
+width:0%;
+
+background:#38bdf8;
+
+animation:
+loading 3s linear forwards;
+}
+
+@keyframes loading{
+
+from{
+width:0%;
+}
+
+to{
+width:100%;
+}
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.progress-container{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:5px;
+
+background:
+rgba(255,255,255,.1);
+
+z-index:9999;
+}
+
+#progressBar{
+
+height:100%;
+
+width:0%;
+
+background:#38bdf8;
+
+box-shadow:
+0 0 20px #38bdf8;
+}
+
+/* =========================
+   CURSOR GLOW
+========================= */
+
+.cursor-glow{
+
+position:fixed;
+
+width:250px;
+height:250px;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle,
+rgba(56,189,248,.15),
+transparent 70%
+);
+
+pointer-events:none;
+
+transform:
+translate(-50%,-50%);
+
+z-index:-1;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+width:100%;
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+padding:20px;
+}
+
+.page{
+
+display:none;
+
+width:90%;
+max-width:800px;
+
+max-height:85vh;
+
+overflow-y:auto;
+
+padding:40px;
+
+text-align:center;
+
+background:
+rgba(255,255,255,.05);
+
+backdrop-filter:
+blur(15px);
+
+border:1px solid
+rgba(255,255,255,.1);
+
+border-radius:25px;
+
+box-shadow:
+0 0 30px rgba(0,150,255,.25);
+
+animation:
+fade .8s;
+}
+
+.page.active{
+display:block;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.page::-webkit-scrollbar{
+width:6px;
+}
+
+.page::-webkit-scrollbar-thumb{
+
+background:#38bdf8;
+
+border-radius:999px;
+}
+
+.page::-webkit-scrollbar-track{
+background:transparent;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.main-title{
+
+font-size:3rem;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 20px #38bdf8;
+}
+
+.name{
+
+display:block;
+
+margin-top:15px;
+
+font-size:4rem;
+
+font-weight:700;
+
+color:#7dd3fc;
+
+animation:
+fadeName 2s forwards,
+glowName 2s infinite alternate 2s;
+}
+
+.special-line{
+
+margin-top:15px;
+
+font-size:1rem;
+
+color:#ccefff;
+}
+
+.warning{
+
+margin-top:15px;
+
+color:#7dd3fc;
+
+font-style:italic;
+}
+
+@keyframes fadeName{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(20px);
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0);
+}
+}
+
+@keyframes glowName{
+
+from{
+
+text-shadow:
+0 0 10px #38bdf8;
+}
+
+to{
+
+text-shadow:
+0 0 30px #38bdf8,
+0 0 60px #38bdf8;
+}
+}
+
+/* =========================
+   TEXT
+========================= */
+
+h1{
+margin-bottom:20px;
+}
+
+p{
+
+white-space:pre-line;
+
+line-height:1.8;
+
+margin-bottom:20px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+
+padding:14px 30px;
+
+margin:10px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+background:#38bdf8;
+
+color:white;
+
+transition:.3s;
+}
+
+button:hover{
+
+transform:
+translateY(-3px);
+
+box-shadow:
+0 0 20px #38bdf8;
+}
+
+.quiz-buttons{
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+}
+
+/* =========================
+   LETTER
+========================= */
+
+#letter{
+
+line-height:2;
+
+white-space:pre-line;
+
+text-align:left;
+
+min-height:300px;
+}
+
+/* =========================
+   FINAL PAGE
+========================= */
+
+.final-page{
+
+background:none;
+
+border:none;
+
+box-shadow:none;
+}
+
+.final-title{
+
+font-size:3rem;
+
+animation:
+glow 2s infinite;
+}
+
+.final-name{
+
+font-size:4rem;
+
+color:#7dd3fc;
+
+margin-bottom:20px;
+
+animation:
+glow 2s infinite;
+}
+
+.final-page h2{
+
+font-size:2rem;
+
+margin-top:15px;
+}
+
+.forever{
+
+margin-top:15px;
+
+font-size:2rem;
+
+color:#7dd3fc;
+
+animation:
+glowForever 2s infinite alternate;
+}
+
+.signature{
+
+margin-top:25px;
+
+opacity:.9;
+}
+
+@keyframes glow{
+
+0%{
+
+text-shadow:
+0 0 15px #38bdf8;
+}
+
+50%{
+
+text-shadow:
+0 0 30px #38bdf8,
+0 0 50px #38bdf8;
+}
+
+100%{
+
+text-shadow:
+0 0 15px #38bdf8;
+}
+}
+
+@keyframes glowForever{
+
+from{
+
+text-shadow:
+0 0 10px #38bdf8;
+}
+
+to{
+
+text-shadow:
+0 0 30px #38bdf8,
+0 0 60px #38bdf8;
+}
+}
+
+/* =========================
+   HEARTBEAT
+========================= */
+
+.heartbeat{
+
+font-size:90px;
+
+margin:30px 0;
+
+animation:
+heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+
+0%{
+transform:scale(1);
+}
+
+25%{
+transform:scale(1.2);
+}
+
+50%{
+transform:scale(1);
+}
+
+75%{
+transform:scale(1.2);
+}
+
+100%{
+transform:scale(1);
+}
+}
+
+/* =========================
+   PAGE FADE
+========================= */
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:
+translateY(30px);
+}
+
+to{
+
+opacity:1;
+
+transform:
+translateY(0);
+}
+}
+
+/* =========================
+   STARS
+========================= */
+
+#stars{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+z-index:-2;
+}
+
+.star{
+
+position:absolute;
+
+width:2px;
+height:2px;
+
+background:white;
+
+border-radius:50%;
+
+animation:
+twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+
+0%{opacity:.2;}
+50%{opacity:1;}
+100%{opacity:.2;}
+}
+
+/* =========================
+   HEARTS
+========================= */
+
+#hearts{
+
+position:fixed;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+z-index:-1;
+}
+
+.heart{
+
+position:absolute;
+
+animation:
+floatHeart 8s linear forwards;
+}
+
+@keyframes floatHeart{
+
+0%{
+
+transform:
+translateY(100vh)
+scale(.5);
+
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+
+transform:
+translateY(-100px)
+scale(1.2);
+
+opacity:0;
+}
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.main-title{
+font-size:2rem;
+}
+
+.name{
+font-size:2.8rem;
+}
+
+.final-title{
+font-size:2rem;
+}
+
+.final-name{
+font-size:2.8rem;
+}
+
+.page{
+padding:25px;
+}
+}
